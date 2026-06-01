@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AF Store - Productos Digitales</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-cyan: #00f5ff;
+    --neon-pink: #ff006e;
+    --neon-green: #39ff14;
+    --neon-purple: #bf00ff;
+    --neon-orange: #ff6b00;
+    --dark: #050510;
+    --dark2: #0a0a1a;
+    --dark3: #0f0f2a;
+    --card-bg: #0d0d20;
+    --text: #e0e0ff;
+    --text-muted: #8888aa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(0,245,255,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,0,110,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(191,0,255,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GRID LINES */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,16,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,245,255,0.2);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    position: relative;
+  }
+
+  .logo span {
+    font-size: 0.7rem;
+    font-weight: 400;
+    display: block;
+    letter-spacing: 6px;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: -4px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--neon-cyan);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    box-shadow: 0 0 8px var(--neon-cyan);
+  }
+
+  .nav-links a:hover { color: var(--neon-cyan); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1.5px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 8px 20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .nav-cta:hover {
+    background: var(--neon-cyan);
+    color: var(--dark);
+    box-shadow: 0 0 20px rgba(0,245,255,0.5);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .hero-scanline {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,245,255,0.015) 2px,
+      rgba(0,245,255,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,245,255,0.1);
+    border: 1px solid rgba(0,245,255,0.4);
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: pulse-badge 2s infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 10px rgba(0,245,255,0.3); }
+    50% { box-shadow: 0 0 25px rgba(0,245,255,0.6); }
+  }
+
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 .line1 {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, var(--neon-cyan) 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s infinite;
+    background-size: 200%;
+  }
+
+  .hero h1 .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s infinite reverse;
+    background-size: 200%;
+    text-shadow: none;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero-sub {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin: 1.5rem 0 2.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-sub strong {
+    color: var(--neon-green);
+    font-weight: 700;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(0,245,255,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 50px rgba(0,245,255,0.5), 0 0 80px rgba(191,0,255,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--neon-pink);
+    border: 1.5px solid var(--neon-pink);
+    padding: 14px 36px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 0 30px rgba(255,0,110,0.5);
+    transform: translateY(-3px);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    background: rgba(0,245,255,0.05);
+    border-top: 1px solid rgba(0,245,255,0.15);
+    border-bottom: 1px solid rgba(0,245,255,0.15);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    display: block;
+  }
+
+  .stat-num.cyan { color: var(--neon-cyan); text-shadow: 0 0 15px rgba(0,245,255,0.6); }
+  .stat-num.pink { color: var(--neon-pink); text-shadow: 0 0 15px rgba(255,0,110,0.6); }
+  .stat-num.green { color: var(--neon-green); text-shadow: 0 0 15px rgba(57,255,20,0.6); }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* SECTION HEADERS */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-tag {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--neon-pink);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  .section-title .accent { color: var(--neon-cyan); }
+  .section-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    margin: 1rem auto 0;
+    box-shadow: 0 0 10px rgba(0,245,255,0.5);
+  }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    transition: opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  .card-netflix::before { background: linear-gradient(90deg, #e50914, #ff6b6b); }
+  .card-spotify::before { background: linear-gradient(90deg, #1db954, #a8ff78); }
+  .card-disney::before { background: linear-gradient(90deg, #006e99, #00d2ff); }
+  .card-prime::before { background: linear-gradient(90deg, #00a8e0, #0066cc); }
+  .card-youtube::before { background: linear-gradient(90deg, #ff0000, #ff6b00); }
+  .card-canva::before { background: linear-gradient(90deg, #00c4cc, #7a00cc); }
+  .card-microsoft::before { background: linear-gradient(90deg, #f25022, #00a4ef); }
+  .card-vpn::before { background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan)); }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,245,255,0.3);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 30px rgba(0,245,255,0.1);
+  }
+
+  .product-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 3.5rem;
+    padding: 2rem 2rem 0.5rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .card-body { padding: 1rem 1.5rem 1.5rem; }
+
+  .card-tag {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .card-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .card-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(57,255,20,0.4);
+  }
+
+  .card-price span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: block;
+    text-shadow: none;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .btn-buy {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 8px 18px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-buy:hover {
+    background: var(--neon-cyan);
+    color: var(--dark);
+    box-shadow: 0 0 20px rgba(0,245,255,0.4);
+  }
+
+  .badge-hot {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--neon-pink);
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+    box-shadow: 0 0 12px rgba(255,0,110,0.6);
+  }
+
+  .badge-new {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--neon-green);
+    color: var(--dark);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+    box-shadow: 0 0 12px rgba(57,255,20,0.6);
+  }
+
+  /* HOW IT WORKS */
+  .how-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    background: rgba(0,245,255,0.02);
+    border-top: 1px solid rgba(0,245,255,0.08);
+    border-bottom: 1px solid rgba(0,245,255,0.08);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 3rem auto 0;
+  }
+
+  .how-step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    font-weight: 900;
+    opacity: 0.15;
+    position: absolute;
+    top: 10px; right: 16px;
+    color: var(--neon-cyan);
+    line-height: 1;
+  }
+
+  .step-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .step-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+  }
+  .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* CONTACT */
+  .contact-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+
+  .card-whatsapp::before { background: #25d366; box-shadow: 0 0 10px #25d366; }
+  .card-instagram::before { background: linear-gradient(180deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .card-email::before { background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+
+  .contact-card:hover {
+    transform: translateX(6px);
+    border-color: rgba(0,245,255,0.25);
+    background: rgba(13,13,32,0.9);
+  }
+
+  .contact-icon { font-size: 2rem; flex-shrink: 0; }
+  .contact-info { flex: 1; }
+  .contact-type {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .contact-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(0,0,0,0.5);
+    border-top: 1px solid rgba(0,245,255,0.15);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer-divider {
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    margin: 1rem auto;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(136,136,170,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-orange), var(--neon-green));
+    padding: 8px 0;
+    overflow: hidden;
+  }
+
+  .ticker-content {
+    display: inline-flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: ticker 20s linear infinite;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--dark);
+    text-transform: uppercase;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* FLOATING WA BUTTON */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    width: 60px;
+    height: 60px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 0 0 0 rgba(37,211,102,0.5);
+    animation: wa-pulse 2s infinite;
+    transition: transform 0.3s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+
+  @keyframes wa-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* GLITCH ANIMATION */
+  @keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    91% { transform: translate(-2px, 1px); }
+    92% { transform: translate(2px, -1px); }
+    93% { transform: translate(0); }
+  }
+
+  .hero h1 { animation: glitch 5s infinite; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1rem 3rem; min-height: 80vh; }
+    .stats-bar { gap: 2rem; }
+    .section { padding: 3rem 1rem; }
+    .contact-section { padding: 3rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-content">
+    ⚡ ENTREGA INMEDIATA &nbsp;•&nbsp; 100% GARANTIZADO &nbsp;•&nbsp; SOPORTE 24/7 &nbsp;•&nbsp; PRECIOS INCREÍBLES &nbsp;•&nbsp; AF STORE &nbsp;•&nbsp;
+    ⚡ ENTREGA INMEDIATA &nbsp;•&nbsp; 100% GARANTIZADO &nbsp;•&nbsp; SOPORTE 24/7 &nbsp;•&nbsp; PRECIOS INCREÍBLES &nbsp;•&nbsp; AF STORE &nbsp;•&nbsp;
+    ⚡ ENTREGA INMEDIATA &nbsp;•&nbsp; 100% GARANTIZADO &nbsp;•&nbsp; SOPORTE 24/7 &nbsp;•&nbsp; PRECIOS INCREÍBLES &nbsp;•&nbsp; AF STORE &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-06-01_at_19_17_06.jpeg" alt="AF Store" style="height:55px; width:55px; object-fit:cover; border-radius:50%; border:2px solid rgba(0,245,255,0.4); box-shadow:0 0 15px rgba(0,245,255,0.3);">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/541125416376" target="_blank" class="nav-cta">Comprar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-scanline"></div>
+  <div class="hero-content">
+    <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-06-01_at_19_17_06.jpeg" alt="AF Store Logo" style="width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid rgba(0,245,255,0.5);box-shadow:0 0 40px rgba(0,245,255,0.4), 0 0 80px rgba(191,0,255,0.2);margin-bottom:1.5rem;">
+    <div class="hero-badge">⚡ Tienda Digital Oficial</div>
+    <h1>
+      <span class="line1">AF STORE</span>
+      <span class="line2">DIGITAL SHOP</span>
+    </h1>
+    <p class="hero-sub">
+      Cuentas premium · <strong>100% real</strong> · Entrega inmediata
+    </p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver productos</a>
+      <a href="https://wa.me/541125416376" target="_blank" class="btn-secondary">Contactar</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num cyan">+500</span>
+    <div class="stat-label">Clientes satisfechos</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num pink">100%</span>
+    <div class="stat-label">Cuentas garantizadas</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num green">⚡ Inmediata</span>
+    <div class="stat-label">Entrega al instante</div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<div id="productos" class="section">
+  <div class="section-header">
+    <span class="section-tag">// catálogo</span>
+    <h2 class="section-title">Nuestros <span class="accent">Productos</span></h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="product-card card-netflix">
+      <div class="badge-hot">HOT</div>
+      <span class="card-icon">🎬</span>
+      <div class="card-body">
+        <div class="card-tag">// streaming</div>
+        <div class="card-title">Netflix Premium</div>
+        <div class="card-desc">Cuenta 4K Ultra HD · Pantalla completa · 4 perfiles · Válida 30 días</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20Netflix%20Premium" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-spotify">
+      <div class="badge-new">NEW</div>
+      <span class="card-icon">🎵</span>
+      <div class="card-body">
+        <div class="card-tag">// música</div>
+        <div class="card-title">Spotify Premium</div>
+        <div class="card-desc">Sin publicidad · Descargas ilimitadas · Calidad máxima · Individual</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20Spotify%20Premium" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-disney">
+      <span class="card-icon">🏰</span>
+      <div class="card-body">
+        <div class="card-tag">// streaming</div>
+        <div class="card-title">Disney+ Premium</div>
+        <div class="card-desc">4K HDR · Marvel · Star Wars · Pixar · Todo el catálogo disponible</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20Disney+" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-prime">
+      <div class="badge-hot">HOT</div>
+      <span class="card-icon">📦</span>
+      <div class="card-body">
+        <div class="card-tag">// streaming</div>
+        <div class="card-title">Amazon Prime Video</div>
+        <div class="card-desc">Series y películas exclusivas · 4K · Descarga de contenido</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20Amazon%20Prime" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-youtube">
+      <span class="card-icon">▶️</span>
+      <div class="card-body">
+        <div class="card-tag">// video</div>
+        <div class="card-title">YouTube Premium</div>
+        <div class="card-desc">Sin anuncios · YouTube Music incluido · Videos en background</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20YouTube%20Premium" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-canva">
+      <div class="badge-new">NEW</div>
+      <span class="card-icon">🎨</span>
+      <div class="card-body">
+        <div class="card-tag">// diseño</div>
+        <div class="card-title">Canva Pro</div>
+        <div class="card-desc">Plantillas premium · Marca · Fondo removedor · IA incluida</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20Canva%20Pro" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-microsoft">
+      <span class="card-icon">💻</span>
+      <div class="card-body">
+        <div class="card-tag">// oficina</div>
+        <div class="card-title">Microsoft 365</div>
+        <div class="card-desc">Word · Excel · PowerPoint · OneDrive · Teams incluido</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20Microsoft%20365" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card card-vpn">
+      <span class="card-icon">🛡️</span>
+      <div class="card-body">
+        <div class="card-tag">// seguridad</div>
+        <div class="card-title">VPN Premium</div>
+        <div class="card-desc">Navega seguro y anónimo · Servidores globales · Sin límite</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Consultar
+            <span>Precio por mes</span>
+          </div>
+          <a href="https://wa.me/541125416376?text=Hola!%20Quiero%20info%20de%20VPN%20Premium" target="_blank" class="btn-buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CÓMO FUNCIONA -->
+<div id="como-funciona" class="how-section">
+  <div style="max-width:1000px; margin:0 auto; text-align:center;">
+    <span class="section-tag">// proceso</span>
+    <h2 class="section-title">¿Cómo <span class="accent">Funciona</span>?</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <span class="step-num">01</span>
+      <span class="step-icon">🛒</span>
+      <div class="step-title">Elegí tu producto</div>
+      <div class="step-desc">Buscá el servicio que querés en nuestro catálogo y tocá "Comprar"</div>
+    </div>
+    <div class="how-step">
+      <span class="step-num">02</span>
+      <span class="step-icon">💬</span>
+      <div class="step-title">Contactanos</div>
+      <div class="step-desc">Te redirigimos a WhatsApp donde coordinamos tu pedido al instante</div>
+    </div>
+    <div class="how-step">
+      <span class="step-num">03</span>
+      <span class="step-icon">💳</span>
+      <div class="step-title">Pagá seguro</div>
+      <div class="step-desc">Métodos de pago disponibles · Transferencia · MercadoPago · Cripto</div>
+    </div>
+    <div class="how-step">
+      <span class="step-num">04</span>
+      <span class="step-icon">⚡</span>
+      <div class="step-title">Recibí al toque</div>
+      <div class="step-desc">Entrega inmediata. Tus credenciales llegan por WhatsApp al instante</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div id="contacto" class="contact-section">
+  <div class="section-header">
+    <span class="section-tag">// contacto</span>
+    <h2 class="section-title">Hablanos por <span class="accent">Cualquier Canal</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-grid">
+    <a href="https://wa.me/541125416376" target="_blank" class="contact-card card-whatsapp">
+      <span class="contact-icon">📱</span>
+      <div class="contact-info">
+        <div class="contact-type">WhatsApp</div>
+        <div class="contact-value">+54 11 2541-6376</div>
+      </div>
+    </a>
+    <a href="https://instagram.com/ale_flores_17" target="_blank" class="contact-card card-instagram">
+      <span class="contact-icon">📸</span>
+      <div class="contact-info">
+        <div class="contact-type">Instagram</div>
+        <div class="contact-value">@ale_flores_17</div>
+      </div>
+    </a>
+    <a href="mailto:chrisymica01@outlook.com" class="contact-card card-email">
+      <span class="contact-icon">✉️</span>
+      <div class="contact-info">
+        <div class="contact-type">Email</div>
+        <div class="contact-value">chrisymica01@outlook.com</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+    <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-06-01_at_19_17_06.jpeg" alt="AF Store" style="height:70px;width:70px;object-fit:cover;border-radius:50%;border:2px solid rgba(0,245,255,0.4);box-shadow:0 0 20px rgba(0,245,255,0.4);">
+  </div>
+  <div class="footer-text">Tienda de Productos Digitales</div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2025 AF Store · Todos los derechos reservados · Entrega garantizada</div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/541125416376" target="_blank" class="wa-float" title="Contactar por WhatsApp">
+  💬
+</a>
+
+</body>
+</html>
